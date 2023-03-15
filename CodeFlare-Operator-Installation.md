@@ -9,6 +9,7 @@
 1.3 Assumes you've deployed the notebook image in your Open Data Hub namespace. 
 For example: 
 ```
+podman login -u kubeadmin -p $(oc whoami -t) $(oc registry info) --tls-verify=false
 export ODH_NAMESPACE=odh
-oc apply -f https://github.com/project-codeflare/codeflare-sdk/blob/main/custom-nb-image/imagestream.yaml -n $ODH_NAMESPACE
+oc apply -f https://raw.githubusercontent.com/project-codeflare/codeflare-sdk/main/custom-nb-image/imagestream.yaml -n $ODH_NAMESPACE
 ```
