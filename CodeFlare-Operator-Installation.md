@@ -12,6 +12,7 @@ For example:
 podman login -u kubeadmin -p $(oc whoami -t) $(oc registry info) --tls-verify=false
 export ODH_NAMESPACE=opendatahub
 oc apply -f https://raw.githubusercontent.com/project-codeflare/codeflare-sdk/main/custom-nb-image/imagestream.yaml -n $ODH_NAMESPACE
+oc get imagestreams -n $ODH_NAMESPACE
 ```
 
 ## 1. Operator Installation
