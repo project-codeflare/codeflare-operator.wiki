@@ -31,8 +31,21 @@ helm install kuberay-operator --namespace ray-system --create-namespace $(curl -
 ```
 New Method:
 ```
-oc apply -f https://github.com/opendatahub-io-contrib/odh-contrib-manifests/blob/main/ray/ray-minimal-kfdef.yaml
+oc apply -f https://raw.githubusercontent.com/opendatahub-io-contrib/odh-contrib-manifests/main/ray/ray-minimal-kfdef.yaml
+sleep 20
+oc get pods -n $ODH_NAMESPACE |grep kuberay
 ```
+
+##3. Start up your Notebook, I used these steps from ODH
+3.1 Find the ODH dashboard
+```
+oc get route -n $ODH_NAMESPACE |grep dashboard
+odh-dashboard       odh-dashboard-opendatahub.apps.jimmed412.cp.fyre.ibm.com              odh-dashboard         8443   reencrypt/Redirect   None
+```
+3.2 Put that in your browser.  For example:  https://odh-dashboard-opendatahub.apps.jimmed412.cp.fyre.ibm.com/
+
+Login with your kubeadmin user and password, if requested.
+
 
 
 
