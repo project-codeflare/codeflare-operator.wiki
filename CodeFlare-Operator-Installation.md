@@ -104,6 +104,7 @@ https://odh-dashboard-$ODH_NAMESPACE.apps.<your cluster's uri>
 oc get route -n opendatahub |grep dash
 ```
 For example: 
+```
 odh-dashboard          odh-dashboard-opendatahub.apps.jimbig412.cp.fyre.ibm.com                 odh-dashboard          8443    reencrypt/Redirect   None
 ```
 
