@@ -4,47 +4,115 @@
 
 0.1 Assumes you have an OpenShift Cluster
 
-0.2 Assumes you have ODH installed in `opendatahub` namespace. (Or you're using local integration and not ODH)
+0.2 It assumes you're logged into the OpenShift Console of your OpenShift Cluster, to be able to install the ODH and CodeFlare operators.  (A subscription option is available if you don't have the UI, I can add that later to the bottom if I get time.)
 
-0.3 Assumes you've deployed the notebook image in your Open Data Hub namespace. 
+0.3 It assumes you've already used `oc login` to log into your OpenShift cluster from a terminal.
+
+0.4 It also assumes you have a default storage class already set up.  For the IBM Fyre clusters, I'm using "PortWorx" storage and have defined a default storageclass:
+
+```
+oc get sc |grep default
+portworx-watson-assistant-sc (default)   kubernetes.io/portworx-volume   Retain          Immediate           true                   3h50m
+```
+
+1.  Install ODH in openshift-operators using the OpenShift UI console.
+
+1.1 Using your Console, navigate to Operators --> OperatorHub  and filter for `Open Data Hub Operator`
+
+1.2 Press `Install`, accept all the defaults and then press `Install` again.
+
+1.3 Using your terminal, you can see that the ODH operator is running by:
+
+```
+oc get pods -n openshift-operators
+```
+and you'll see that it has:
+```
+NAME                                                       READY   STATUS    RESTARTS   AGE
+opendatahub-operator-controller-manager-84858b8998-7nd6q   2/2     Running   0          87s
+```
+2. Install the CodeFlare Operator into openshift-operators namespace using the OpenShift UI console:
+
+2.1 Using your Console, navigate to Operators --> OperatorHub  and filter for `CodeFlare Operator`
+
+2.2 Press `Install`, accept all the defaults and then press `Install` again.
+
+2.3 Using your terminal, you can see that the CodeFlare operator is running by:
+```
+oc get pods -n openshift-operators
+```
+and you'll see that it has:
+```
+NAME                                                       READY   STATUS    RESTARTS   AGE
+codeflare-operator-controller-manager-8594c586f4-rlbbv     2/2     Running   0          100s
+opendatahub-operator-controller-manager-84858b8998-7nd6q   2/2     Running   0          2m24s
+```
+
+3.  Now with the Codeflare and ODH operators installed, you can deploy the kfdefs which will install the underlying stack to the opendatahub namespace:
+
+3.1 Create the opendatahub namespace with the following command:
+```
+oc create ns opendatahub
+```
+3.2 Apply the odh-core kfdef with this command:
+```
+oc apply -f https://raw.githubusercontent.com/opendatahub-io/odh-manifests/master/kfdef/odh-core.yaml -n opendatahub
+```
+3.3 Create the CodeFlare-Stack kfdef with this command:
+```
+oc apply -f https://raw.githubusercontent.com/opendatahub-io/distributed-workloads/main/codeflare-stack-kfdef.yaml -n opendatahub
+```
+3.4 Check that everything is running in opendatahub with this command:
+```
+oc get pods -n opendatahub
+```
+It should look like this:
+```
+NAME                                                              READY   STATUS    RESTARTS   AGE
+data-science-pipelines-operator-controller-manager-5fbfdc8x5wnx   1/1     Running   0          3m39s
+etcd-85c59bc4d6-wn777                                             1/1     Running   0          3m41s
+grafana-deployment-6cf577dbb6-ptcjp                               1/1     Running   0          3m35s
+grafana-operator-controller-manager-54fbd5b876-zfbvz              2/2     Running   0          4m4s
+instascale-instascale-66587c96f5-28chv                            1/1     Running   0          4m34s
+kuberay-operator-67d58795bf-h8hwt                                 1/1     Running   0          4m31s
+mcad-controller-mcad-5f5cb64ddb-mhf5p                             1/1     Running   0          4m34s
+modelmesh-controller-5588b58d79-c46g5                             1/1     Running   0          3m41s
+modelmesh-controller-5588b58d79-tn4rt                             1/1     Running   0          3m41s
+modelmesh-controller-5588b58d79-wz82x                             1/1     Running   0          3m41s
+notebook-controller-deployment-5c565c4c75-2pbzg                   1/1     Running   0          3m50s
+odh-dashboard-7f46945556-kd7l5                                    2/2     Running   0          4m37s
+odh-dashboard-7f46945556-vsg4m                                    2/2     Running   0          4m37s
+odh-model-controller-79c67bc689-5559f                             1/1     Running   0          3m41s
+odh-model-controller-79c67bc689-9q9ss                             1/1     Running   0          3m41s
+odh-model-controller-79c67bc689-vnfbh                             1/1     Running   0          3m41s
+odh-notebook-controller-manager-5cf77fdc56-s4cm6                  1/1     Running   0          3m50s
+prometheus-odh-model-monitoring-0                                 3/3     Running   0          3m39s
+prometheus-odh-model-monitoring-1                                 3/3     Running   0          3m39s
+prometheus-odh-model-monitoring-2                                 3/3     Running   0          3m39s
+prometheus-odh-monitoring-0                                       2/2     Running   0          3m58s
+prometheus-odh-monitoring-1                                       2/2     Running   0          3m58s
+prometheus-operator-779f765944-p2nbf                              1/1     Running   0          4m9s
+```
+
+4. Access the spawner page by going to your Open Data Hub dashboard.  It'll be in the format of: 
+```
+https://odh-dashboard-$ODH_NAMESPACE.apps.<your cluster's uri>
+```
+4.1 You can find it with this command:
+```
+oc get route -n opendatahub |grep dash
+```
 For example: 
-```
-podman login -u kubeadmin -p $(oc whoami -t) $(oc registry info) --tls-verify=false
-export ODH_NAMESPACE=opendatahub
-oc apply -f https://raw.githubusercontent.com/project-codeflare/codeflare-sdk/main/custom-nb-image/imagestream.yaml -n $ODH_NAMESPACE
-oc get imagestreams -n $ODH_NAMESPACE
+odh-dashboard          odh-dashboard-opendatahub.apps.jimbig412.cp.fyre.ibm.com                 odh-dashboard          8443    reencrypt/Redirect   None
 ```
 
-## 1. Operator Installation
-1.1 Using OperatorHub on your OpenShift console, install CodeFlare Operator to openshift-operators
-
-1.2 Using the UI, go to CodeFlare Operator you just deployed and deploy MCAD operator using these step:
-
-In the Provided APIs area, Click on `Create instance` of the MCAD item
-
-## 2. Install KubeRay Operator
-Old Method:
-```
-# KubeRay
-oc create -k "github.com/ray-project/kuberay/ray-operator/config/crd?ref=v0.3.0"
-helm install kuberay-operator --namespace ray-system --create-namespace $(curl -s https://api.github.com/repos/ray-project/kuberay/releases/tags/v0.3.0 | grep '"browser_download_url":' | sort | grep -om1 'https.*helm-chart-kuberay-operator.*tgz')
-```
-New Method:
-```
-oc apply -f https://raw.githubusercontent.com/opendatahub-io-contrib/odh-contrib-manifests/main/ray/ray-minimal-kfdef.yaml
-sleep 20
-oc get pods -n $ODH_NAMESPACE |grep kuberay
-```
-
-##3. Start up your Notebook, I used these steps from ODH
-3.1 Find the ODH dashboard
-```
-oc get route -n $ODH_NAMESPACE |grep dashboard
-odh-dashboard       odh-dashboard-opendatahub.apps.jimmed412.cp.fyre.ibm.com              odh-dashboard         8443   reencrypt/Redirect   None
-```
-3.2 Put that in your browser.  For example:  https://odh-dashboard-opendatahub.apps.jimmed412.cp.fyre.ibm.com/
+4.2 Put that in your browser.  For example:  https://odh-dashboard-opendatahub.apps.jimbig412.cp.fyre.ibm.com 
 
 Login with your kubeadmin user and password, if requested.
+
+4.3 Accept any permissions that you're asked for, the click on the Jupyter "Launch application" link
+
+4.4 Choose CodeFlare Notebook, and choose your 
 
 
 
