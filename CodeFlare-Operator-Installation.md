@@ -1,4 +1,5 @@
 ### CodeFlare Operator Installation
+Taken from: https://github.com/opendatahub-io/distributed-workloads/blob/main/Quick-Start.md
 
 ## 0. Pre-reqs:
 
@@ -15,7 +16,7 @@ oc get sc |grep default
 portworx-watson-assistant-sc (default)   kubernetes.io/portworx-volume   Retain          Immediate           true                   3h50m
 ```
 
-1.  Install ODH in openshift-operators using the OpenShift UI console.
+## 1.  Install ODH in openshift-operators using the OpenShift UI console.
 
 1.1 Using your Console, navigate to Operators --> OperatorHub  and filter for `Open Data Hub Operator`
 
@@ -31,7 +32,7 @@ and you'll see that it has:
 NAME                                                       READY   STATUS    RESTARTS   AGE
 opendatahub-operator-controller-manager-84858b8998-7nd6q   2/2     Running   0          87s
 ```
-2. Install the CodeFlare Operator into openshift-operators namespace using the OpenShift UI console:
+## 2. Install the CodeFlare Operator into openshift-operators namespace using the OpenShift UI console:
 
 2.1 Using your Console, navigate to Operators --> OperatorHub  and filter for `CodeFlare Operator`
 
@@ -48,7 +49,7 @@ codeflare-operator-controller-manager-8594c586f4-rlbbv     2/2     Running   0  
 opendatahub-operator-controller-manager-84858b8998-7nd6q   2/2     Running   0          2m24s
 ```
 
-3.  Now with the Codeflare and ODH operators installed, you can deploy the kfdefs which will install the underlying stack to the opendatahub namespace:
+## 3.  Now with the Codeflare and ODH operators installed, you can deploy the kfdefs which will install the underlying stack to the opendatahub namespace:
 
 3.1 Create the opendatahub namespace with the following command:
 ```
@@ -94,7 +95,7 @@ prometheus-odh-monitoring-1                                       2/2     Runnin
 prometheus-operator-779f765944-p2nbf                              1/1     Running   0          4m9s
 ```
 
-4. Access the spawner page by going to your Open Data Hub dashboard.  It'll be in the format of: 
+## 4. Access the spawner page by going to your Open Data Hub dashboard.  It'll be in the format of: 
 ```
 https://odh-dashboard-$ODH_NAMESPACE.apps.<your cluster's uri>
 ```
@@ -108,11 +109,24 @@ odh-dashboard          odh-dashboard-opendatahub.apps.jimbig412.cp.fyre.ibm.com 
 
 4.2 Put that in your browser.  For example:  https://odh-dashboard-opendatahub.apps.jimbig412.cp.fyre.ibm.com 
 
-Login with your kubeadmin user and password, if requested.
+```
+- If prompted, give it your kubeadmin user and password
+- If prompted, grant it access as well
+```
 
-4.3 Accept any permissions that you're asked for, the click on the Jupyter "Launch application" link
+4.3 Choose CodeFlare Notebook, and click "Start server"
 
-4.4 Choose CodeFlare Notebook, and choose your 
+## 5. In the Jupenter Notebook: 
+5.1 Click on the "+" to open up a new window, select terminal Inside this terminal, do this:
+```
+git clone https://github.com/project-codeflare/codeflare-sdk.git
+```
+Then you can close the terminal
+
+5.2 On the far left, navigate to: codeflare-sdk --> demo-notebooks --> batch-job --> batch_mnist.ipynb
+
+## 6. Then walk through the pipeline one line at a time
+
 
 
 
