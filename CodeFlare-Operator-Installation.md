@@ -44,7 +44,7 @@ EOF
 ```
 oc get pods -n openshift-operators
 ```
-and you'll see that it has:
+and you'll see that it has started:
 ```
 NAME                                                       READY   STATUS    RESTARTS   AGE
 opendatahub-operator-controller-manager-84858b8998-7nd6q   2/2     Running   0          87s
@@ -77,7 +77,7 @@ EOF
 ```
 oc get pods -n openshift-operators
 ```
-and you'll see that it has:
+and you'll see that it has started:
 ```
 NAME                                                       READY   STATUS    RESTARTS   AGE
 codeflare-operator-controller-manager-8594c586f4-rlbbv     2/2     Running   0          100s
@@ -195,7 +195,7 @@ to
 ```
 To save you a lot of time.
 
-Hint 2: If you don't want to reveal your OC token in your jupyter notebook, you can use the terminal to oc login instead and skip auth = TokenAuthentication item.
+Hint 2: If you don't want to reveal your OC token in your Jupyter notebook, you can use the terminal to oc login instead of the skip auth = TokenAuthentication step.
 
 Hint 3: When you do a cluster.up() it defaults to the default namespace.  You can see your cluster start like this:
 ```
