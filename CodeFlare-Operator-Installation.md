@@ -22,6 +22,23 @@ portworx-watson-assistant-sc (default)   kubernetes.io/portworx-volume   Retain 
 
 1.2 Press `Install`, accept all the defaults and then press `Install` again.
 
+Optionally, you could have issued the subscription from the terminal with this:
+```
+cat << EOF | kubectl apply -f -
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: opendatahub-operator
+  namespace: openshift-operators
+spec:
+  channel: rolling
+  name: opendatahub-operator
+  source: community-operators
+  sourceNamespace: openshift-marketplace
+  installPlanApproval: Automatic
+  startingCSV: codeflare-operator.v1.6.0
+EOF
+```
 1.3 Using your terminal, you can see that the ODH operator is running by:
 
 ```
@@ -37,6 +54,25 @@ opendatahub-operator-controller-manager-84858b8998-7nd6q   2/2     Running   0  
 2.1 Using your Console, navigate to Operators --> OperatorHub  and filter for `CodeFlare Operator`
 
 2.2 Press `Install`, accept all the defaults and then press `Install` again.
+
+Optionally, you could have issued the subscription from the terminal with this:
+```
+cat << EOF | kubectl apply -f -
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: codeflare-operator
+  namespace: openshift-operators
+spec:
+  channel: alpha
+  name: codeflare-operator
+  source: community-operators
+  sourceNamespace: openshift-marketplace
+  installPlanApproval: Automatic
+  startingCSV: codeflare-operator.v0.0.3
+EOF
+```
+
 
 2.3 Using your terminal, you can see that the CodeFlare operator is running by:
 ```
