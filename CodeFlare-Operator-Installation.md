@@ -187,6 +187,13 @@ Then you can close the terminal
 
 ## 6. Then walk through the pipeline one line at a time
 
+Hint:  If you have a slow cluster like mine, double-click to edit your mnist.py and near the bottom, change:
+```
+  max_epochs=100,
+to
+  max_epochs=5,
+```
+To save you a lot of time.
 
 
 
