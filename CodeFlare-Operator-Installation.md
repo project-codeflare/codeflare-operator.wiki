@@ -187,13 +187,27 @@ Then you can close the terminal
 
 ## 6. Then walk through the pipeline one line at a time
 
-Hint:  If you have a slow cluster like mine, double-click to edit your mnist.py and near the bottom, change:
+Hint1:  If you have a slow cluster like mine, double-click to edit your mnist.py and near the bottom, change:
 ```
   max_epochs=100,
 to
   max_epochs=5,
 ```
 To save you a lot of time.
+
+Hint 2: If you don't want to reveal your OC token in your jupyter notebook, you can use the terminal to oc login instead and skip auth = TokenAuthentication item.
+
+Hint 3: When you do a cluster.up() it defaults to the default namespace.  You can see your cluster start like this:
+```
+oc get pods -n default                                                                                                       api.jim412.cp.fyre.ibm.com: Wed May 24 17:41:17 2023
+
+NAME                                           READY   STATUS              RESTARTS   AGE
+mnisttest-head-zgpvt                           0/1     ContainerCreating   0          60s
+mnisttest-worker-small-group-mnisttest-lqbr8   0/1     PodInitializing     0          60s
+mnisttest-worker-small-group-mnisttest-ztr27   0/1     PodInitializing     0          60s
+```
+The first time, it has to pull the pods and takes a few minutes.  Future runs, the images will be cached.
+ 
 
 
 
