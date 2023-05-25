@@ -5,7 +5,7 @@ Taken from: https://github.com/opendatahub-io/distributed-workloads/blob/main/Qu
 
 0.1 Assumes you have an OpenShift Cluster
 
-0.2 It assumes you're logged into the OpenShift Console of your OpenShift Cluster, to be able to install the ODH and CodeFlare operators.  (A subscription option is available if you don't have the UI, I can add that later to the bottom if I get time.)
+0.2 It assumes you're logged into the OpenShift Console of your OpenShift Cluster, to be able to install the ODH and CodeFlare operators.  (Applying a subscription from the terminal is available if you don't have the OpenShift UI)
 
 0.3 It assumes you've already used `oc login` to log into your OpenShift cluster from a terminal.
 
@@ -36,7 +36,7 @@ spec:
   source: community-operators
   sourceNamespace: openshift-marketplace
   installPlanApproval: Automatic
-  startingCSV: codeflare-operator.v1.6.0
+  startingCSV: opendatahub-operator.v1.6.0
 EOF
 ```
 1.3 Using your terminal, you can see that the ODH operator is running by:
@@ -72,7 +72,6 @@ spec:
   startingCSV: codeflare-operator.v0.0.3
 EOF
 ```
-
 
 2.3 Using your terminal, you can see that the CodeFlare operator is running by:
 ```
