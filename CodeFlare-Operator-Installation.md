@@ -150,10 +150,34 @@ odh-dashboard          odh-dashboard-opendatahub.apps.jimbig412.cp.fyre.ibm.com 
 - If prompted, grant it access as well
 ```
 
-4.3 Choose CodeFlare Notebook, and click "Start server"
+4.3 Click on the link "Launch application" in the Jupyter tile.
 
-## 5. In the Jupenter Notebook: 
-5.1 Click on the "+" to open up a new window, select terminal Inside this terminal, do this:
+4.4 Choose CodeFlare Notebook, and click "Start server"
+
+4.5 Note, if this is the first time, it'll take awhile to pull the new container.  You can watch it start from the terminal by issuing this:
+```
+oc get pods -n opendatahub |grep jupyter
+```
+And it'll show if the pod is starting or has started.  For example:
+```
+jupyter-nb-kube-3aadmin-0                                         0/2     ContainerCreating   0          89s
+and then a few minutes later:
+jupyter-nb-kube-3aadmin-0                                         2/2     Running   0          2m30s
+```
+4.6 Note, It's also using a pvc:
+```
+oc get pvc
+NAME                             STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS                   AGE
+jupyterhub-nb-kube-3aadmin-pvc   Bound    pvc-28c725bd-6ba8-4bf4-92fe-b88b82b58fc6   1Gi        RWO            portworx-watson-assistant-sc   3m32s
+```
+
+## 5. In the Jupyter Notebook: 
+5.1 Click either "Open in a new tab" or "Open in current tab"
+```
+- If prompted, give it your kubeadmin user and password
+- If prompted, grant it access as well
+```
+5.2 Click on the "+" to open up a new window, select terminal Inside this terminal, do this:
 ```
 git clone https://github.com/project-codeflare/codeflare-sdk.git
 ```
