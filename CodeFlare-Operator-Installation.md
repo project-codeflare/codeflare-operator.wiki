@@ -10,7 +10,6 @@ Taken from: https://github.com/opendatahub-io/distributed-workloads/blob/main/Qu
 0.3 It assumes you've already used `oc login` to log into your OpenShift cluster from a terminal.
 
 0.4 It also assumes you have a default storage class already set up.  For the IBM Fyre clusters, I'm using "PortWorx" storage and have defined a default storageclass:
-
 ```
 oc get sc |grep default
 portworx-watson-assistant-sc (default)   kubernetes.io/portworx-volume   Retain          Immediate           true                   3h50m
@@ -84,21 +83,23 @@ codeflare-operator-controller-manager-8594c586f4-rlbbv     2/2     Running   0  
 opendatahub-operator-controller-manager-84858b8998-7nd6q   2/2     Running   0          2m24s
 ```
 
-## 3.  Now with the Codeflare and ODH operators installed, you can deploy the kfdefs which will install the underlying stack to the opendatahub namespace:
+### 3. If you want to run GPU enabled workloads, you will need to install the `Node Feature Discovery Operator`and the `NVIDIA GPU Operator` from the OperatorHub.
 
-3.1 Create the opendatahub namespace with the following command:
+## 4.  Now with the Codeflare and ODH operators installed, you can deploy the kfdefs which will install the underlying stack to the opendatahub namespace:
+
+4.1 Create the opendatahub namespace with the following command:
 ```
 oc create ns opendatahub
 ```
-3.2 Apply the odh-core kfdef with this command:
+4.2 Apply the odh-core kfdef with this command:
 ```
 oc apply -f https://raw.githubusercontent.com/opendatahub-io/odh-manifests/master/kfdef/odh-core.yaml -n opendatahub
 ```
-3.3 Create the CodeFlare-Stack kfdef with this command:
+4.3 Create the CodeFlare-Stack kfdef with this command:
 ```
 oc apply -f https://raw.githubusercontent.com/opendatahub-io/distributed-workloads/main/codeflare-stack-kfdef.yaml -n opendatahub
 ```
-3.4 Check that everything is running in opendatahub with this command:
+4.4 Check that everything is running in opendatahub with this command:
 ```
 oc get pods -n opendatahub
 ```
@@ -130,11 +131,11 @@ prometheus-odh-monitoring-1                                       2/2     Runnin
 prometheus-operator-779f765944-p2nbf                              1/1     Running   0          4m9s
 ```
 
-## 4. Access the spawner page by going to your Open Data Hub dashboard.  It'll be in the format of: 
+## 5. Access the spawner page by going to your Open Data Hub dashboard.  It'll be in the format of: 
 ```
 https://odh-dashboard-$ODH_NAMESPACE.apps.<your cluster's uri>
 ```
-4.1 You can find it with this command:
+5.1 You can find it with this command:
 ```
 oc get route -n opendatahub |grep dash
 ```
@@ -143,16 +144,16 @@ For example:
 odh-dashboard          odh-dashboard-opendatahub.apps.jimbig412.cp.fyre.ibm.com                 odh-dashboard          8443    reencrypt/Redirect   None
 ```
 
-4.2 Put that in your browser.  For example:  https://odh-dashboard-opendatahub.apps.jimbig412.cp.fyre.ibm.com 
+5.2 Put that in your browser.  For example:  https://odh-dashboard-opendatahub.apps.jimbig412.cp.fyre.ibm.com 
 
 ```
 - If prompted, give it your kubeadmin user and password
 - If prompted, grant it access as well
 ```
 
-4.3 Click on the link "Launch application" in the Jupyter tile.
+5.3 Click on the link "Launch application" in the Jupyter tile.
 
-4.4 Choose CodeFlare Notebook, and click "Start server"
+5.4 Choose CodeFlare Notebook, and click "Start server"
 
 4.5 Note, if this is the first time, it'll take awhile to pull the new container.  You can watch it start from the terminal by issuing this:
 ```
@@ -171,21 +172,21 @@ NAME                             STATUS   VOLUME                                
 jupyterhub-nb-kube-3aadmin-pvc   Bound    pvc-28c725bd-6ba8-4bf4-92fe-b88b82b58fc6   1Gi        RWO            portworx-watson-assistant-sc   3m32s
 ```
 
-## 5. In the Jupyter Notebook: 
-5.1 Click either "Open in a new tab" or "Open in current tab"
+## 6. In the Jupyter Notebook: 
+6.1 Click either "Open in a new tab" or "Open in current tab"
 ```
 - If prompted, give it your kubeadmin user and password
 - If prompted, grant it access as well
 ```
-5.2 Click on the "+" to open up a new window, select terminal Inside this terminal, do this:
+6.2 Click on the "+" to open up a new window, select terminal Inside this terminal, do this:
 ```
 git clone https://github.com/project-codeflare/codeflare-sdk.git
 ```
 Then you can close the terminal
 
-5.2 On the far left, navigate to: codeflare-sdk --> demo-notebooks --> batch-job --> batch_mnist.ipynb
+6.2 On the far left, navigate to: codeflare-sdk --> demo-notebooks --> batch-job --> batch_mnist.ipynb
 
-## 6. Then walk through the pipeline one line at a time
+## 7. Then walk through the pipeline one line at a time
 
 Hint1:  If you have a slow cluster like mine, double-click to edit your mnist.py and near the bottom, change:
 ```
