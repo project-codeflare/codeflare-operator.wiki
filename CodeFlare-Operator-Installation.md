@@ -83,9 +83,35 @@ codeflare-operator-controller-manager-8594c586f4-rlbbv     2/2     Running   0  
 opendatahub-operator-controller-manager-84858b8998-7nd6q   2/2     Running   0          2m24s
 ```
 
-### 3. If you want to run GPU enabled workloads, you will need to install the `Node Feature Discovery Operator`and the `NVIDIA GPU Operator` from the OperatorHub.
+### 3. If you want to run GPU enabled workloads, you will need to install the `Node Feature Discovery Operator` and the `NVIDIA GPU Operator` from the OperatorHub.
+3.1 Using your Console, navigate to Operators --> OperatorHub  and filter for `Node Feature Discovery`.  Select the Operator that's from the Red Hat catalog, not the Community)
 
-## 4.  Now with the Codeflare and ODH operators installed, you can deploy the kfdefs which will install the underlying stack to the opendatahub namespace:
+3.2 Press `Install`, accept all the defaults and then press `Install` again.
+
+3.3 Using your terminal, you can see that the Node Feature Discovery Operator is running by:
+```
+oc get pods -n openshift-nfd
+```
+and you'll see that it has started:
+```
+NAME                                     READY   STATUS    RESTARTS   AGE
+nfd-controller-manager-b767b964c-sl7j2   2/2     Running   0          12s
+```
+
+3.4 Using your Console, navigate to Operators --> OperatorHub  and filter for `NVIDIA GPU Operator`.
+
+3.5 Press `Install`, accept all the defaults and then press `Install` again.
+
+3.6 Using your terminal, you can see that the NVIDIA GPU Operator is running by:
+```
+oc get pods -n nvidia-gpu-operator
+```
+and you'll see that it has started:
+```
+NAME                            READY   STATUS    RESTARTS   AGE
+gpu-operator-868867dbdb-2nd9s   1/1     Running   0          4m11s
+```
+## 4.  Now with the Codeflare and ODH operators installed, (and the GPU operators installed if you have GPUs) you can deploy the kfdefs which will install the underlying stack to the opendatahub namespace:
 
 4.1 Create the opendatahub namespace with the following command:
 ```
