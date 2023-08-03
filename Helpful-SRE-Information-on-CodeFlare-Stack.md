@@ -1,7 +1,7 @@
 # Table of Contents
-* [Replacing Images in MCAD operator or InstaScale operators]()
-* [Changing resources for MCAD operator or InstaScale operator - NOTE, ODH 2.0.0+ only!]()
-* [CodeFlare Cleanup steps]()
+* [Replacing Images in MCAD operator or InstaScale operators](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#replacing-images-in-mcad-operator-or-instascale-operators)
+* [Changing resources for MCAD operator or InstaScale operator - NOTE, ODH 2.0.0+ only!](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#changing-resources-for-mcad-operator-or-instascale-operator---note-odh-200-only)
+* [CodeFlare Cleanup steps](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#codeflare-cleanup-steps)
 
 # Replacing Images in MCAD operator or InstaScale operators
 Method to replace existing MCAD or InstaScale images. (NOTE: Even though this replaces the images, that doesn't mean the newer or older images work or are tested with the installed CodeFlare stack...)
