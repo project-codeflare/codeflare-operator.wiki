@@ -70,3 +70,42 @@ To completely clean up all the CodeFlare components after an install, follow the
    ```bash
    kubectl delete crd instascales.codeflare.codeflare.dev mcads.codeflare.codeflare.dev schedulingspecs.mcad.ibm.com queuejobs.mcad.ibm.com
    ```
+
+# Installation of CodeFlare with ODH 2.0.0
+
+1. Install the "Fast" channel of the ODH operator (gets 2.0.0)
+
+2. Install GA CodeFlare operator (gets v0.0.6)
+
+3. Apply the following dsc:
+```
+kubectl apply -f - <<EOF
+apiVersion: datasciencecluster.opendatahub.io/v1alpha1
+kind: DataScienceCluster
+metadata:
+  name: default
+spec:
+  components:
+    dashboard:
+      enabled: true
+    datasciencepipelines:
+      enabled: false
+    distributedWorkloads:
+      enabled: true
+    kserve:
+      enabled: false
+    modelmeshserving:
+      enabled: false
+    workbenches:
+      enabled: true
+EOF
+```
+
+4. find the route for the dashboard oc get route -n opendatahub
+
+5. Open up the dashboard, Click on: Data Science Projects --> Launch Jupyter --> Codeflare Notebook --> Start Server
+
+6. In a Terminal, clone the codeflare-sdk git clone https://github.com/project-codeflare/codeflare-sdk.git
+
+All the same from this point... (edited) 
+
