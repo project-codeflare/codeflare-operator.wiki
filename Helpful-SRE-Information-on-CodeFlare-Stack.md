@@ -154,7 +154,7 @@ Step 5. Setup your test so the code is downloaded for you by running setup again
 ```
 Step 6. Run it, substituting the kubeadmin password below, like this:
 ```
-OPENSHIFT_TESTUSER_NAME=kubeadmin OPENSHIFT_TESTUSER_PASS=uz9uh-u2WMS-8L9VS-SrVCR ./run.sh codeflare-stack.sh
+OPENSHIFT_TESTUSER_NAME=kubeadmin OPENSHIFT_TESTUSER_PASS=sfsdfd-u2WMS-8L9VS-SrVCR ./run.sh codeflare-stack.sh
 ```
 step 7.  It'll fire off a notebook and you should see the mnist pod start.  You can follow the logs to see where it's at here:
 ```
@@ -162,7 +162,7 @@ oc get pods -n opendatahub
 ```
 And you can follow the log pod here:
 ```
-oc logs -f mnistjob-cdjnbmll99swpc-0
+oc logs -f mnistjob-cdjnbmll99swpc-0 -n opendatahub
 ```
 Example output looks like:
 ```
@@ -173,13 +173,37 @@ Example output looks like:
 [0]:Epoch 3:   0%|          | 0/939 [00:00<?, ?it/s, loss=0.179, v_num=0, val_loss=0.145, val_acc=0.957]          
 [0]:Epoch 4:   0%|          | 0/939 [00:00<?, ?it/s, loss=0.179, v_num=0, val_loss=0.145, val_acc=0.957][0]:
 ```
-Note: Currently the tests aren't working due to `min_worker` and `max_worker` and `gpu`
+Note 1: Currently the tests aren't working due to `min_worker` and `max_worker` and `gpu`
 You can fix this by
 vi operator-tests/opendatahub-kubeflow/tests/resources/codeflare-stack/mnist_ray_mini.ipynb and change the line:
 ```
     "cluster = Cluster(ClusterConfiguration(namespace='opendatahub', name='mnisttest', min_worker=2, max_worker=2, min_cpus=2, max_cpus=2, min_memory=4, max_memory=4, gpu=0, instascale=False))"
 to
     "cluster = Cluster(ClusterConfiguration(namespace='opendatahub', name='mnisttest', num_workers=2, min_cpus=2, max_cpus=2, min_memory=4, max_memory=4, num_gpus=0, instascale=False))"
+```
+Note 2:  If your cluster is too slow, you can speed up the tests by reducing the epochs from 5 to 2 or 1 like this:
+vi operator-tests/opendatahub-kubeflow/tests/resources/codeflare-stack/mnist.py and change:
+```
+    max_epochs=5,
+to
+    max_epochs=2,
+```
+Note 3 You can find the ray dashboard with this command:
+```
+oc get route -n opendatahub |grep ray-dashboard
+```
+and then put that in your browser
+
+step 8. When it's complete and successful, it'll look something like this:
+```
+Cleaning extra admin roles
+
+clusterrole.rbac.authorization.k8s.io/admin removed: "kubeadmin"
+clusterrole.rbac.authorization.k8s.io/kuberay-operator removed: "kubeadmin"
+by in [INFO] No regex /root/peak/operator-tests/opendatahub-kubeflow/tests/scripts selected tests were
+Now using project "opendatahub" on server "https://api.jimmed413.cp.fyre.ibm.com:6443".
+./run.sh took 797 seconds
+[INFO] Exiting with 0
 ```
 
 
