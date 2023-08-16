@@ -112,3 +112,20 @@ EOF
 All the same from this point... (edited) 
 
 # Testing the CodeFlare components from the ODH
+This item is if you wanted to run the ODH automated tests against Codeflare.  
+Note:  You need to have the following components installed before you run the tests
+- ODH operator (Right now, ODH 1.8.0)
+- CodeFlare Operator (Right now, CodeFlare 0.1.0)
+- ODH kfdef applied:  
+```
+oc apply -f https://raw.githubusercontent.com/opendatahub-io/odh-manifests/master/kfdef/odh-core.yaml -n opendatahub
+```
+- CodeFlare kfdef applied:  Note, it could be either one of the two, depending on what you're intending to test:
+```
+oc apply -f https://raw.githubusercontent.com/opendatahub-io/distributed-workloads/main/codeflare-stack-kfdef.yaml -n opendatahub
+or
+oc apply -f https://raw.githubusercontent.com/opendatahub-io/odh-manifests/master/kfdef/codeflare-stack-kfdef.yaml -n opendatahub
+```
+
+
+
