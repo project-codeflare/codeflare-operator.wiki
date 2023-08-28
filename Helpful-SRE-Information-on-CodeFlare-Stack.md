@@ -103,7 +103,7 @@ spec:
 EOF
 ```
 
-Note, for The latest release it looks more like this:
+Note, for The latest 2.1.0 release it looks more like this:
 ```
 kubectl apply -f - <<EOF
 apiVersion: datasciencecluster.opendatahub.io/v1alpha1
@@ -119,15 +119,15 @@ metadata:
 spec:
   components:
     codeflare:
-      enabled: false
+      enabled: true
     dashboard:
       enabled: true
     datasciencepipelines:
-      enabled: true
+      enabled: false
     kserve:
       enabled: false
     modelmeshserving:
-      enabled: true
+      enabled: false
     ray:
       enabled: false
     workbenches:
