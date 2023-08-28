@@ -103,6 +103,38 @@ spec:
 EOF
 ```
 
+Note, for The latest release it looks more like this:
+```
+kubectl apply -f - <<EOF
+apiVersion: datasciencecluster.opendatahub.io/v1alpha1
+kind: DataScienceCluster
+metadata:
+  labels:
+    app.kubernetes.io/created-by: opendatahub-operator
+    app.kubernetes.io/instance: default
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: datasciencecluster
+    app.kubernetes.io/part-of: opendatahub-operator
+  name: default
+spec:
+  components:
+    codeflare:
+      enabled: false
+    dashboard:
+      enabled: true
+    datasciencepipelines:
+      enabled: true
+    kserve:
+      enabled: false
+    modelmeshserving:
+      enabled: true
+    ray:
+      enabled: false
+    workbenches:
+      enabled: true
+EOF
+```
+
 4. find the route for the dashboard oc get route -n opendatahub
 
 5. Open up the dashboard, Click on: Data Science Projects --> Launch Jupyter --> Codeflare Notebook --> Start Server
