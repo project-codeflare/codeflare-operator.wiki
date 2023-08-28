@@ -129,7 +129,7 @@ spec:
     modelmeshserving:
       enabled: false
     ray:
-      enabled: false
+      enabled: true
     workbenches:
       enabled: true
 EOF
