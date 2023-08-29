@@ -79,31 +79,7 @@ To completely clean up all the CodeFlare components after an install, follow the
 
 2. Install GA CodeFlare operator (gets v0.0.6)
 
-3. Apply the following dsc:
-```
-kubectl apply -f - <<EOF
-apiVersion: datasciencecluster.opendatahub.io/v1alpha1
-kind: DataScienceCluster
-metadata:
-  name: default
-spec:
-  components:
-    dashboard:
-      enabled: true
-    datasciencepipelines:
-      enabled: false
-    distributedWorkloads:
-      enabled: true
-    kserve:
-      enabled: false
-    modelmeshserving:
-      enabled: false
-    workbenches:
-      enabled: true
-EOF
-```
-
-Note, for The latest 2.1.0 release it looks more like this:
+3. Apply the following DSC For the latest 2.1.0 release:
 ```
 kubectl apply -f - <<EOF
 apiVersion: datasciencecluster.opendatahub.io/v1alpha1
