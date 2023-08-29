@@ -2,7 +2,7 @@
 * [Replacing Images in MCAD operator or InstaScale operators](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#replacing-images-in-mcad-operator-or-instascale-operators)
 * [Changing resources for MCAD operator or InstaScale operator - NOTE, ODH 2.1.0+ only!](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#changing-resources-for-mcad-operator-or-instascale-operator---note-odh-200-only)
 * [CodeFlare Cleanup steps](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#codeflare-cleanup-steps)
-* [Installation of CodeFlare with ODH 2.1.0](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#installation-of-codeflare-with-odh-200)
+* [Installation of CodeFlare with ODH 2.1.0](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#installation-of-codeflare-with-odh-210)
 * [Testing the CodeFlare components from the ODH](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#testing-the-codeflare-components-from-the-odh)
 
 # Replacing Images in MCAD operator or InstaScale operators
