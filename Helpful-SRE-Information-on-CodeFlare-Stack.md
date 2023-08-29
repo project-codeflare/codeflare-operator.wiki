@@ -77,7 +77,7 @@ To completely clean up all the CodeFlare components after an install, follow the
 
 1. Install the "Fast" channel of the ODH operator (gets 2.1.0)
 
-2. Install GA CodeFlare operator (gets v0.0.6)
+2. Install GA CodeFlare operator (currently gets v0.1.0)
 
 3. Apply the following DSC For the latest 2.1.0 release:
 ```
