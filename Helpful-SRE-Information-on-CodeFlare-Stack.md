@@ -1,8 +1,8 @@
 # Table of Contents
 * [Replacing Images in MCAD operator or InstaScale operators](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#replacing-images-in-mcad-operator-or-instascale-operators)
-* [Changing resources for MCAD operator or InstaScale operator - NOTE, ODH 2.0.0+ only!](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#changing-resources-for-mcad-operator-or-instascale-operator---note-odh-200-only)
+* [Changing resources for MCAD operator or InstaScale operator - NOTE, ODH 2.1.0+ only!](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#changing-resources-for-mcad-operator-or-instascale-operator---note-odh-200-only)
 * [CodeFlare Cleanup steps](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#codeflare-cleanup-steps)
-* [Installation of CodeFlare with ODH 2.0.0](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#installation-of-codeflare-with-odh-200)
+* [Installation of CodeFlare with ODH 2.1.0](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#installation-of-codeflare-with-odh-200)
 * [Testing the CodeFlare components from the ODH](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#testing-the-codeflare-components-from-the-odh)
 
 # Replacing Images in MCAD operator or InstaScale operators
@@ -24,7 +24,7 @@ or for InstaScale:
 spec:
   controllerImage: quay.io/project-codeflare/instascale-controller:v0.0.4
 ```
-# Changing resources for MCAD operator or InstaScale operator - NOTE, ODH 2.0.0+ only!
+# Changing resources for MCAD operator or InstaScale operator - NOTE, ODH 2.1.0+ only!
 Edit the CR for either mcads or instascale like this:
 ```
 kubectl edit mcads mcad
@@ -73,9 +73,9 @@ To completely clean up all the CodeFlare components after an install, follow the
    kubectl delete crd instascales.codeflare.codeflare.dev mcads.codeflare.codeflare.dev schedulingspecs.mcad.ibm.com queuejobs.mcad.ibm.com
    ```
 
-# Installation of CodeFlare with ODH 2.0.0
+# Installation of CodeFlare with ODH 2.1.0
 
-1. Install the "Fast" channel of the ODH operator (gets 2.0.0)
+1. Install the "Fast" channel of the ODH operator (gets 2.1.0)
 
 2. Install GA CodeFlare operator (gets v0.0.6)
 
