@@ -66,7 +66,7 @@ To completely clean up all the CodeFlare components after an install, follow the
 4. Remove the CodeFlare Operator csv and subscription:
    ```bash
    kubectl delete sub codeflare-operator -n openshift-operators
-   kubectl delete csv codeflare-operator.v0.0.6 -n openshift-operators
+   kubectl delete csv `kubectl get csv -n opendatahub |grep codeflare-operator |awk '{print $1}'` -n openshift-operators
    ```
 
 5. Remove the CodeFlare CRDs
@@ -230,24 +230,24 @@ To completely clean up all the CodeFlare components after an install, follow the
 
 1.  No appwrappers should be left running:
     ```bash
-    kubectl get appwrappers -A
+    oc get appwrappers -A
     ```
      If any are left, you'd want to delete them
     
 2. Remove the notebook and notebook pvc:
    ```bash
-   kubectl delete notebook jupyter-nb-kube-3aadmin -n opendatahub
-   kubectl delete pvc jupyterhub-nb-kube-3aadmin-pvc -n opendatahub
+   oc delete notebook jupyter-nb-kube-3aadmin -n rhods-notebooks
+   oc delete pvc jupyterhub-nb-kube-3aadmin-pvc -n rhods-notebooks
    ```
 3. Remove the codeflare-stack kfdef
     ``` bash
-    kubectl delete kfdef codeflare-stack -n opendatahub
+    oc delete kfdef codeflare-stack -n redhat-ods-applications
     ```
 
 4. Remove the CodeFlare Operator csv and subscription:
    ```bash
    kubectl delete sub codeflare-operator -n openshift-operators
-   kubectl delete csv codeflare-operator.v0.0.6 -n openshift-operators
+   kubectl delete csv `kubectl get csv -n opendatahub |grep codeflare-operator |awk '{print $1}'` -n openshift-operators
    ```
 
 5. Remove the CodeFlare CRDs
