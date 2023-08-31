@@ -4,7 +4,8 @@
 * [CodeFlare Cleanup steps](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#codeflare-cleanup-steps)
 * [Installation of CodeFlare with ODH 2.1.0](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#installation-of-codeflare-with-odh-210)
 * [Testing the CodeFlare components from the ODH](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#testing-the-codeflare-components-from-the-odh)
-
+* [RHODS Installation instructions](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#rhods-installation-instructions)
+* [RHODS Cleanup steps](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#rhods-cleanup-steps)
 # Replacing Images in MCAD operator or InstaScale operators
 Method to replace existing MCAD or InstaScale images. (NOTE: Even though this replaces the images, that doesn't mean the newer or older images work or are tested with the installed CodeFlare stack...)
 ```
