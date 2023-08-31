@@ -217,7 +217,36 @@ Now using project "opendatahub" on server "https://api.jimmed413.cp.fyre.ibm.com
 # RHODS Installation Instructions
 https://github.com/red-hat-data-services/distributed-workloads/blob/main/rhods-installation.md
 
+# RHODS Cleanup steps
 
+To completely clean up all the CodeFlare components after an install, follow these steps:
+
+1.  No appwrappers should be left running:
+    ```bash
+    kubectl get appwrappers -A
+    ```
+     If any are left, you'd want to delete them
+    
+2. Remove the notebook and notebook pvc:
+   ```bash
+   kubectl delete notebook jupyter-nb-kube-3aadmin -n opendatahub
+   kubectl delete pvc jupyterhub-nb-kube-3aadmin-pvc -n opendatahub
+   ```
+3. Remove the codeflare-stack kfdef
+    ``` bash
+    kubectl delete kfdef codeflare-stack -n opendatahub
+    ```
+
+4. Remove the CodeFlare Operator csv and subscription:
+   ```bash
+   kubectl delete sub codeflare-operator -n openshift-operators
+   kubectl delete csv codeflare-operator.v0.0.6 -n openshift-operators
+   ```
+
+5. Remove the CodeFlare CRDs
+   ```bash
+   kubectl delete crd instascales.codeflare.codeflare.dev mcads.codeflare.codeflare.dev schedulingspecs.mcad.ibm.com queuejobs.mcad.ibm.com
+   ```
 
 
 
