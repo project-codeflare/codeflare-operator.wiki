@@ -255,13 +255,15 @@ To completely clean up all the CodeFlare components after an install, follow the
    oc delete crd instascales.codeflare.codeflare.dev mcads.codeflare.codeflare.dev schedulingspecs.mcad.ibm.com queuejobs.mcad.ibm.com
    ```
 6. If you're removing the RHODS kfdefs and operator, you'd want to do this:
-6.1 Delete all the kfdefs:  (Note, this can take awhile as it needs to stop all the running pods in redhat-ods-applications, redhat-ods-monitoring and rhods-notebooks)
+
+   6.1 Delete all the kfdefs:  (Note, this can take awhile as it needs to stop all the running pods in redhat-ods-applications, redhat-ods-monitoring and rhods-notebooks)
    ```
    oc delete kfdef rhods-anaconda rhods-dashboard  rhods-data-science-pipelines-operator rhods-model-mesh  rhods-nbc
    oc delete kfdef  modelmesh-monitoring monitoring -n redhat-ods-monitoring
    oc delete kfdef rhods-notebooks -n rhods-notebooks
    ```
-6.2 And then delete the subscription and the csv:
+
+   6.2 And then delete the subscription and the csv:
    ```
    oc delete sub rhods-operator -n redhat-ods-operator
    oc delete csv `oc get csv -n redhat-ods-operator |grep rhods-operator |awk '{print $1}'` -n redhat-ods-operator
