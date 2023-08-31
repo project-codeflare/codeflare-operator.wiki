@@ -213,6 +213,8 @@ Now using project "opendatahub" on server "https://api.jimmed413.cp.fyre.ibm.com
 ./run.sh took 797 seconds
 [INFO] Exiting with 0
 ```
+# RHODS Installation Instructions
+https://github.com/red-hat-data-services/distributed-workloads/blob/main/rhods-installation.md
 
 
 
