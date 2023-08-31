@@ -217,6 +217,13 @@ Now using project "opendatahub" on server "https://api.jimmed413.cp.fyre.ibm.com
 # RHODS Installation Instructions
 https://github.com/red-hat-data-services/distributed-workloads/blob/main/rhods-installation.md
 
+Once it's up, find the dashboard UI by:
+oc get route -n redhat-ods-applications |grep dash |awk '{print $2}'
+
+Put the URL into a browser and if prompted, login with your OpenShift userid and password
+
+Once you are on your dashboard, you can select "Launch application" on the Jupyter application. This will take you to your notebook spawner page.
+
 # RHODS Cleanup steps
 
 To completely clean up all the CodeFlare components after an install, follow these steps:
