@@ -243,8 +243,8 @@ To completely clean up all the CodeFlare components after an install, follow the
 
 3. Remove the clusterrole and clusterrolebindings that were added:
    ```
-   oc get ClusterRoleBinding rhods-operator-scc
-   oc get ClusterRole rhods-operator-scc
+   oc delete ClusterRoleBinding rhods-operator-scc
+   oc delete ClusterRole rhods-operator-scc
    ```
 
 4. Remove the codeflare-stack kfdef
