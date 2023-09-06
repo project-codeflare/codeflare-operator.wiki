@@ -35,7 +35,7 @@ spec:
   source: community-operators
   sourceNamespace: openshift-marketplace
   installPlanApproval: Automatic
-  startingCSV: opendatahub-operator.v1.6.0
+  startingCSV: opendatahub-operator.v1.9.0
 EOF
 ```
 1.3 Using your terminal, you can see that the ODH operator is running by:
@@ -68,7 +68,7 @@ spec:
   source: community-operators
   sourceNamespace: openshift-marketplace
   installPlanApproval: Automatic
-  startingCSV: codeflare-operator.v0.0.3
+  startingCSV: codeflare-operator.v0.2.2
 EOF
 ```
 
@@ -163,11 +163,11 @@ https://odh-dashboard-$ODH_NAMESPACE.apps.<your cluster's uri>
 ```
 5.1 You can find it with this command:
 ```
-oc get route -n opendatahub |grep dash
+oc get route -n opendatahub |grep dash |awk '{print $2}'
 ```
 For example: 
 ```
-odh-dashboard          odh-dashboard-opendatahub.apps.jimbig412.cp.fyre.ibm.com                 odh-dashboard          8443    reencrypt/Redirect   None
+odh-dashboard-opendatahub.apps.jimbig412.cp.fyre.ibm.com
 ```
 
 5.2 Put that in your browser.  For example:  https://odh-dashboard-opendatahub.apps.jimbig412.cp.fyre.ibm.com 
@@ -210,21 +210,13 @@ git clone https://github.com/project-codeflare/codeflare-sdk.git
 ```
 Then you can close the terminal
 
-6.2 On the far left, navigate to: codeflare-sdk --> demo-notebooks --> batch-job --> batch_mnist.ipynb
+6.2 On the far left, navigate to: codeflare-sdk --> demo-notebooks --> guided-demos
 
-## 7. Then walk through the pipeline one line at a time
+## 7. Then walk through the various guided Jupyter Notebook examples one-by-one to see what you can do with CodeFlare
 
-Hint1:  If you have a slow cluster like mine, double-click to edit your mnist.py and near the bottom, change:
-```
-  max_epochs=100,
-to
-  max_epochs=5,
-```
-To save you a lot of time.
+Hint 1: If you don't want to reveal your OC token in your Jupyter notebook, you can use the terminal to oc login instead of the skip auth = TokenAuthentication step.
 
-Hint 2: If you don't want to reveal your OC token in your Jupyter notebook, you can use the terminal to oc login instead of the skip auth = TokenAuthentication step.
-
-Hint 3: When you do a cluster.up() it defaults to the default namespace.  You can see your cluster start like this:
+Hint 2: When you do a cluster.up() it defaults to the default namespace.  You can see your cluster start like this:
 ```
 oc get pods -n default                                                                                                       api.jim412.cp.fyre.ibm.com: Wed May 24 17:41:17 2023
 
@@ -235,6 +227,35 @@ mnisttest-worker-small-group-mnisttest-ztr27   0/1     PodInitializing     0    
 ```
 The first time, it has to pull the pods and takes a few minutes.  Future runs, the images will be cached.
  
+# Cleaning up the CodeFlare Install
+To completely clean up all the CodeFlare components after an install, follow these steps:
+
+1.  No appwrappers should be left running:
+    ```bash
+    oc get appwrappers -A
+    ```
+     If any are left, you'd want to delete them
+
+2. Remove the notebook and notebook pvc:
+   ```bash
+   oc delete notebook jupyter-nb-kube-3aadmin -n opendatahub
+   oc delete pvc jupyterhub-nb-kube-3aadmin-pvc -n opendatahub
+   ```
+3. Remove the codeflare-stack kfdef: (Removes MCAD, InstaScale, KubeRay and the Notebook image)
+    ``` bash
+    oc delete kfdef codeflare-stack -n opendatahub
+    ```
+
+4. Remove the CodeFlare Operator csv and subscription: (Removes the CodeFlare Operator from the OpenShift Cluster)
+   ```bash
+   oc delete sub codeflare-operator -n openshift-operators
+   oc delete csv `oc get csv -n opendatahub |grep codeflare-operator |awk '{print $1}'` -n openshift-operators
+   ```
+
+5. Remove the CodeFlare CRDs
+   ```bash
+   oc delete crd instascales.codeflare.codeflare.dev mcads.codeflare.codeflare.dev schedulingspecs.mcad.ibm.com appwrappers.mcad.ibm.com quotasubtrees.ibm.com
+   ```
 
 
 
