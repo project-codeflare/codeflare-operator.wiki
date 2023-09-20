@@ -67,8 +67,8 @@ spec:
   name: codeflare-operator
   source: community-operators
   sourceNamespace: openshift-marketplace
-  installPlanApproval: Automatic
-  startingCSV: codeflare-operator.v0.2.2
+  installPlanApproval: Automatic #Manual
+  startingCSV: codeflare-operator.v0.2.3
 EOF
 ```
 
