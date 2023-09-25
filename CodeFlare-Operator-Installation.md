@@ -67,8 +67,8 @@ spec:
   name: codeflare-operator
   source: community-operators
   sourceNamespace: openshift-marketplace
-  installPlanApproval: Automatic #Manual
-  startingCSV: codeflare-operator.v0.2.3
+  installPlanApproval: Manual #ManualAutomatic
+  startingCSV: codeflare-operator.v0.2.2
 EOF
 ```
 
@@ -125,6 +125,11 @@ oc apply -f https://raw.githubusercontent.com/opendatahub-io/odh-manifests/maste
 ```
 oc apply -f https://raw.githubusercontent.com/opendatahub-io/distributed-workloads/main/codeflare-stack-kfdef.yaml -n opendatahub
 ```
+Note:  The older version of the KFDEF without the latest CRD changes would be:
+```
+oc apply -f TBD
+```
+
 4.4 Check that everything is running in opendatahub with this command:
 ```
 oc get pods -n opendatahub
