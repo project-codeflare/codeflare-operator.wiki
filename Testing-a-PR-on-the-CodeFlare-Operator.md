@@ -18,6 +18,8 @@ git checkout pr-04
 ```
 make manifests # to compile new api(crd)
 make install   # will install crd in the cluster
+# Note, to get this to run on my mac, I had to run this command:
+make install -e SED=/opt/homebrew/bin/gsed
 make run       # runs the operator locally, you'll see the operator logs in your terminal…
 ```
 5.  Now in another window, let's deploy the regular kfdef
