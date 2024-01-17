@@ -198,7 +198,7 @@ oc get localqueue -A
 NAMESPACE   NAME         CLUSTERQUEUE    PENDING WORKLOADS   ADMITTED WORKLOADS
 jim-dsp     jim-queue    cluster-queue   0                   0
 ```
-8.0 Using Kueue:
+### 8.0 Using Kueue:
 
 8.1 Run a Kueue Sample job against your new local queue (Adjust the queue name and namespace to reflect your names
 ```
