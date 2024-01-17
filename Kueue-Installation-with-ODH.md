@@ -24,7 +24,8 @@ For example:
 oc login --token=sha256~lamzJ-exoR16UsbltkT-l0nKCL7XTSvLqqB4i54psBM --server=https://api.jimmed414.cp.fyre.ibm.com:6443
 ```
 
-### Step 1. Install [Kueue](https://github.com/kubernetes-sigs/kueue):
+### Step 1. Install Kueue
+More info about Kueue here: https://github.com/kubernetes-sigs/kueue
 ```
 oc apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases/download/v0.5.1/manifests.yaml
 ```
@@ -33,13 +34,18 @@ Check that it started:
 oc get pods -n kueue-system
 ```
 
-### Step 2. Using the OpenShift UI, navigate to Operators --> OperatorHub and search for Open Data Hub Operator and install it using the fast channel. (It should be version 2.Y.Z)
+### Step 2. Install the Open Data Hub Operator
+Using the OpenShift UI, navigate to:
+```
+Operators --> OperatorHub
+```
+and search for Open Data Hub Operator and install it using the fast channel. (It should be version 2.Y.Z)
 
 You can check it with:
 ```
 oc get pods -n openshift-operators
 ```
-### Step 3. Create the ODH namespace (By default it uses opendatahub
+### Step 3. Create the ODH namespace
 ```
 ODH_NS=opendatahub  # Note, you can change this as you need it for other namespaces
 oc new-project ${ODH_NS}
