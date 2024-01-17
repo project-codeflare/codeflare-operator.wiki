@@ -176,7 +176,7 @@ cat << EOF | oc apply -f -
 apiVersion: kueue.x-k8s.io/v1beta1
 kind: LocalQueue
 metadata:
-  name: "jim-queue"
+  name: "demo-queue"
 spec:
   clusterQueue: "cluster-queue"
 EOF
