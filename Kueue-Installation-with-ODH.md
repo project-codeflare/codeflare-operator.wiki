@@ -10,7 +10,7 @@
 * [Access the spawner page by going to your Open Data Hub dashboard](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-6-access-the-spawner-page-by-going-to-your-open-data-hub-dashboard--itll-be-in-the-format-of)
 * [Create the local Kueue](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#7-now-create-the-local-kueue-customization-required)
 * [Run a Kueue Sample job](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#80-using-kueue)
-* [Cleanup Steps]()
+* [Cleanup Steps](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-9-cleanup-steps)
 
 ### 0. Prereqs:
 
