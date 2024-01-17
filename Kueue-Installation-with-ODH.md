@@ -1,7 +1,17 @@
 # Kueue Installation with ODH
 
+# Table of Contents
+* [Prereqs]( )
+* [Install Kueue]( )
+* [Install Open Data Hub Operator]( )
+* [Create the ODH namespace]( )
+* [Create Kueue cluster-wide ResourceFlavor and ClusterQueue]( )
+* [Deploy the DataScienceCluster]( )
+* [Access the spawner page by going to your Open Data Hub dashboard]( )
+* [Create the local Kueue]( )
+* [Run a Kueue Sample job]( )
 
-### 0. OK, the Prereqs:
+### 0. Prereqs:
 
 0.1.  You need to have an OpenShift Cluster.  Either a medium or a Large QuickBurn Fyre Cluster will work
 
@@ -124,7 +134,7 @@ For example: https://odh-dashboard-odh.apps.jimbig412.cp.fyre.ibm.com/
 - If prompted, give it your kubeadmin user and password
 - If prompted, grant it access as well
 ```
-5.1 One the far left, click on "Data Science Projects" and the click on Create a Data Science Project.  (This will be a new namespace name)
+6.1 One the far left, click on "Data Science Projects" and the click on Create a Data Science Project.  (This will be a new namespace name)
 
 for example:
 ```
@@ -133,16 +143,16 @@ Description: Jim's DSP
 ```
 Then press "Create"
 
-5.2 Within your new Data Science Project, select "Create workbench", give it a name, choose "Jupyter Data Science" for the image and click "Create workbench" at the bottom.
+6.2 Within your new Data Science Project, select "Create workbench", give it a name, choose "Jupyter Data Science" for the image and click "Create workbench" at the bottom.
 
-5.4 You'll see the status as "Starting" initially.  Once it's in the running status, click on the blue "Open" link in the workbench to get access to the notebook.
+6.3 You'll see the status as "Starting" initially.  Once it's in the running status, click on the blue "Open" link in the workbench to get access to the notebook.
 
-5.5  Click on the black "Terminal" under Other section to open up a terminal window.
+6.4  Click on the black "Terminal" under Other section to open up a terminal window.
 Inside this terminal, do an "oc login" so that terminal has access to your OpenShift Cluster.  For example:
 ```
 oc login --token=sha256~lamzJ-exoR16UsbltkT-l0nKCL7XTSvLqqB4i54psBM --server=https://api.jimmed414.cp.fyre.ibm.com:6443
 ```
-5.4 Now you should be able to see the pods on your OpenShift cluster.  For example:
+6.5 Now you should be able to see the pods on your OpenShift cluster.  For example:
 ```
 oc get pods
 ```
@@ -151,9 +161,9 @@ Will return the pods in your newly created namepace:
 NAME       READY   STATUS    RESTARTS   AGE
 jim-wb-0   2/2     Running   0          14m
 ```
-### 6. Now Create the local Kueue customization required
+### 7. Now Create the local Kueue customization required
 
-6.1 In the notebook terminal, create a Kueue localqueue:
+7.1 In the notebook terminal, create a Kueue localqueue:
 ```
 cat << EOF | oc apply -f -
 apiVersion: kueue.x-k8s.io/v1beta1
@@ -182,9 +192,9 @@ oc get localqueue -A
 NAMESPACE   NAME         CLUSTERQUEUE    PENDING WORKLOADS   ADMITTED WORKLOADS
 jim-dsp     jim-queue    cluster-queue   0                   0
 ```
-7.0 Using Kueue:
+8.0 Using Kueue:
 
-7.1 Run a Kueue Sample job against your new local queue (Adjust the queue name and namespace to reflect your names
+8.1 Run a Kueue Sample job against your new local queue (Adjust the queue name and namespace to reflect your names
 ```
 cat << EOF | oc apply -f -
 apiVersion: batch/v1
@@ -211,7 +221,7 @@ spec:
       restartPolicy: Never
 EOF
 ``` 
-7.2. Check that the job and pods start:
+8.2. Check that the job and pods start:
 ```
 watch oc get jobs,pods
 ```
@@ -228,7 +238,7 @@ pod/sample-job-1-jc2z5   0/1     Completed   0          40s
 pod/sample-job-1-pctkv   0/1     Completed   0          40s
 pod/sample-job-1-tk88f   0/1     Completed   0          40s
 ```
-7.3 Remove the job when you're done with it:
+8.3 Remove the job when you're done with it:
 ```
 oc delete job sample-job-1
 ```
