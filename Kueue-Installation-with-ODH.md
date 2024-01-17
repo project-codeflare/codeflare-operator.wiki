@@ -255,7 +255,7 @@ job.batch "sample-job-1" deleted
 ```
 
 ### Step 9. Cleanup Steps
-9.1 Cleanup your job, for example:
+9.1 Cleanup your jobs, for example:
 ```
 oc delete job sample-job-1
 ```
