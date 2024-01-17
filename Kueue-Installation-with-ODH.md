@@ -183,7 +183,7 @@ EOF
 ```
 You will end up with one item created, for example:
 ```
-localqueue.kueue.x-k8s.io/jim-queue created
+localqueue.kueue.x-k8s.io/demo-queue created
 ```
 The resourceflavor and clusterqueue are at the cluster scope, and the localqueue is created in the default namespace as specified in the yaml above:
 ```
@@ -197,7 +197,7 @@ cluster-queue            0
 
 oc get localqueue -A
 NAMESPACE   NAME         CLUSTERQUEUE    PENDING WORKLOADS   ADMITTED WORKLOADS
-demo-dsp     jim-queue    cluster-queue   0                   0
+demo-dsp     demo-queue   cluster-queue   0                   0
 ```
 ### 8.0 Using Kueue:
 
@@ -210,7 +210,7 @@ metadata:
   name: sample-job-1
   namespace: demo-dsp 
   labels:
-    kueue.x-k8s.io/queue-name: jim-queue
+    kueue.x-k8s.io/queue-name: demo-queue
 spec:
   parallelism: 3
   completions: 3
@@ -261,7 +261,7 @@ oc delete job sample-job-1
 ```
 9.2 Delete your localqueue, for example:
 ```
-oc delete localqueue jim-queue 
+oc delete localqueue demo-queue 
 ```
 9.3 delete your Cluster-wide Kueue items, for example:
 ```
