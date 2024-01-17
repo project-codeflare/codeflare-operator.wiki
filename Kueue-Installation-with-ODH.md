@@ -1,15 +1,15 @@
 # Kueue Installation with ODH
 
 # Table of Contents
-* [Prereqs]( )
-* [Install Kueue]( )
-* [Install Open Data Hub Operator]( )
-* [Create the ODH namespace]( )
-* [Create Kueue cluster-wide ResourceFlavor and ClusterQueue]( )
-* [Deploy the DataScienceCluster]( )
-* [Access the spawner page by going to your Open Data Hub dashboard]( )
-* [Create the local Kueue]( )
-* [Run a Kueue Sample job]( )
+* [Prereqs](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#0-prereqs)
+* [Install Kueue](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-1-install-kueue)
+* [Install Open Data Hub Operator](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-2-install-the-open-data-hub-operator)
+* [Create the ODH namespace](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-3-create-the-odh-namespace)
+* [Create Kueue cluster-wide ResourceFlavor and ClusterQueue](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-4-apply-yaml-to-create-the-kueue-cluster-wide-resourceflavor-and-clusterqueue)
+* [Deploy the DataScienceCluster](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-5-deploy-the-datasciencecluster-with)
+* [Access the spawner page by going to your Open Data Hub dashboard](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-6-access-the-spawner-page-by-going-to-your-open-data-hub-dashboard--itll-be-in-the-format-of)
+* [Create the local Kueue](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#7-now-create-the-local-kueue-customization-required)
+* [Run a Kueue Sample job](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#80-using-kueue)
 
 ### 0. Prereqs:
 
