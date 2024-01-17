@@ -10,6 +10,7 @@
 * [Access the spawner page by going to your Open Data Hub dashboard](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-6-access-the-spawner-page-by-going-to-your-open-data-hub-dashboard--itll-be-in-the-format-of)
 * [Create the local Kueue](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#7-now-create-the-local-kueue-customization-required)
 * [Run a Kueue Sample job](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#80-using-kueue)
+* [Cleanup Steps]()
 
 ### 0. Prereqs:
 
@@ -251,4 +252,40 @@ oc delete job sample-job-1
 and it'll return:
 ```
 job.batch "sample-job-1" deleted
+```
+
+### Step 9. Cleanup Steps
+9.1 Cleanup your job, for example:
+```
+oc delete job sample-job-1
+```
+9.2 Delete your localqueue, for example:
+```
+oc delete localqueue jim-queue 
+```
+9.3 delete your Cluster-wide Kueue items, for example:
+```
+oc delete clusterqueue cluster-queue
+oc delete resourceflavor default-flavor
+```
+9.4 Exit out of the notebook and delete the notebook resources, for example:
+```
+oc delete notebook jim-wb
+oc delete pvc jim-wb
+```
+9.5 Delete the dsc, for example:
+```
+oc delete dsc example-dsc
+```
+9.6 delete the Kueue operator
+```
+oc delete -f https://github.com/kubernetes-sigs/kueue/releases/download/v0.5.1/manifests.yaml
+```
+9.7 Find the subscription and csv for ODH and delete them.  For example:
+```
+oc get csv,sub -n openshift-operators
+```
+and then delete them:
+```
+oc delete csv opendatahub-operator.v2.4.0 -n openshift-operators; oc delete sub opendatahub-operator -n openshift-operators
 ```
