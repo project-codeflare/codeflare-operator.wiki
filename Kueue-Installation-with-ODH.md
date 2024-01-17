@@ -145,8 +145,8 @@ For example: https://odh-dashboard-odh.apps.jimbig412.cp.fyre.ibm.com/
 
 for example:
 ```
-Name: jim-dsp
-Description: Jim's DSP
+Name: demo-dsp
+Description: Demo's DSP
 ```
 Then press "Create"
 
@@ -197,7 +197,7 @@ cluster-queue            0
 
 oc get localqueue -A
 NAMESPACE   NAME         CLUSTERQUEUE    PENDING WORKLOADS   ADMITTED WORKLOADS
-jim-dsp     jim-queue    cluster-queue   0                   0
+demo-dsp     jim-queue    cluster-queue   0                   0
 ```
 ### 8.0 Using Kueue:
 
@@ -208,7 +208,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: sample-job-1
-  namespace: jim-dsp 
+  namespace: demo-dsp 
   labels:
     kueue.x-k8s.io/queue-name: jim-queue
 spec:
@@ -288,4 +288,8 @@ oc get csv,sub -n openshift-operators
 and then delete them:
 ```
 oc delete csv opendatahub-operator.v2.4.0 -n openshift-operators; oc delete sub opendatahub-operator -n openshift-operators
+```
+9.8 Delete your Data Science Project, for example:
+```
+oc delete ns demo-dsp
 ```
