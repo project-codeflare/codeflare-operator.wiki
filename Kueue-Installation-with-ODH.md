@@ -163,10 +163,10 @@ oc login --token=sha256~lamzJ-exoR16UsbltkT-l0nKCL7XTSvLqqB4i54psBM --server=htt
 ```
 oc get pods
 ```
-Will return the pods in your newly created namepace:
+Will return the pods in your newly created namespace:
 ```
 NAME       READY   STATUS    RESTARTS   AGE
-jim-wb-0   2/2     Running   0          14m
+demo-wb-0   2/2     Running   0          14m
 ```
 ### 7. Now Create the local Kueue customization required
 
@@ -240,7 +240,7 @@ NAME                     COMPLETIONS   DURATION   AGE
 job.batch/sample-job-1   3/3           34s        40s
 
 NAME                     READY   STATUS      RESTARTS   AGE
-pod/jim-wb-0             2/2     Running     0          22m
+pod/demo-wb-0             2/2     Running     0          22m
 pod/sample-job-1-jc2z5   0/1     Completed   0          40s
 pod/sample-job-1-pctkv   0/1     Completed   0          40s
 pod/sample-job-1-tk88f   0/1     Completed   0          40s
@@ -270,8 +270,8 @@ oc delete resourceflavor default-flavor
 ```
 9.4 Exit out of the notebook and delete the notebook resources, for example:
 ```
-oc delete notebook jim-wb
-oc delete pvc jim-wb
+oc delete notebook demo-wb
+oc delete pvc demo-wb
 ```
 9.5 Delete the dsc, for example:
 ```
