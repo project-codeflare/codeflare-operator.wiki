@@ -1,0 +1,238 @@
+# Kueue Installation with ODH
+
+
+### 0. OK, the Prereqs:
+
+0.1.  You need to have an OpenShift Cluster.  Either a medium or a Large QuickBurn Fyre Cluster will work
+
+0.2.  You need to have a default storage class, otherwise you can install [PortWorx](https://github.ibm.com/ray-project/ray/wiki/PortWorx-cpd4x-portworx-v2.12.1.0-Install-on-OpenShift)
+
+0.3.  You're going to need your oc login info for your cluster so you can login via your Laptop or from the Cluster terminal. 
+
+For example:
+```
+oc login --token=sha256~lamzJ-exoR16UsbltkT-l0nKCL7XTSvLqqB4i54psBM --server=https://api.jimmed414.cp.fyre.ibm.com:6443
+```
+
+### Step 1. Install [Kueue](https://github.com/kubernetes-sigs/kueue):
+```
+oc apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases/download/v0.5.1/manifests.yaml
+```
+Check that it started:
+```
+oc get pods -n kueue-system
+```
+
+### Step 2. Using the OpenShift UI, navigate to Operators --> OperatorHub and search for Open Data Hub Operator and install it using the fast channel. (It should be version 2.Y.Z)
+
+You can check it with:
+```
+oc get pods -n openshift-operators
+```
+### Step 3. Create the ODH namespace (By default it uses opendatahub
+```
+ODH_NS=opendatahub  # Note, you can change this as you need it for other namespaces
+oc new-project ${ODH_NS}
+```
+
+### Step 4. Apply yaml to create the Kueue cluster-wide ResourceFlavor and ClusterQueue.
+```
+cat << EOF | oc apply -f -
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ResourceFlavor
+metadata:
+  name: "default-flavor"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: "cluster-queue"
+spec:
+  namespaceSelector: {} # match all.
+  resourceGroups:
+  - coveredResources: ["cpu", "memory"]
+    flavors:
+    - name: "default-flavor"
+      resources:
+      - name: "cpu"
+        nominalQuota: 9
+      - name: "memory"
+        nominalQuota: 36Gi
+EOF
+```
+Two items get created at the cluster scope:
+```
+resourceflavor.kueue.x-k8s.io/default-flavor created
+clusterqueue.kueue.x-k8s.io/cluster-queue created
+```
+### Step 5. Deploy the DataScienceCluster with:
+```
+cat << EOF | oc apply -f -
+apiVersion: datasciencecluster.opendatahub.io/v1
+kind: DataScienceCluster
+metadata:
+  labels:
+    app.kubernetes.io/created-by: opendatahub-operator
+    app.kubernetes.io/instance: default
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: datasciencecluster
+    app.kubernetes.io/part-of: opendatahub-operator
+  name: example-dsc
+  namespace: ${ODH_NS}
+spec:
+  components:
+    codeflare:
+      managementState: Removed
+    dashboard:
+      managementState: Managed
+    datasciencepipelines:
+      managementState: Removed
+    kserve:
+      managementState: Removed
+    modelmeshserving:
+      managementState: Removed
+    ray:
+      managementState: Managed
+    workbenches:
+      managementState: Managed
+EOF
+```
+You'll end up with kuberay, Notebook-controller and the underlying dashboard, like this:
+```
+oc get pods -n ${ODH_NS}
+```
+Returns
+```
+NAME                                               READY   STATUS    RESTARTS   AGE
+kuberay-operator-5d9567bdf4-gshxm                  1/1     Running   0          79s
+notebook-controller-deployment-6468bbf669-89gr8    1/1     Running   0          91s
+odh-dashboard-649fdc86bb-4n9xb                     2/2     Running   0          93s
+odh-dashboard-649fdc86bb-5t7k4                     2/2     Running   0          93s
+odh-notebook-controller-manager-86d9b47b54-8jql7   1/1     Running   0          92s
+```
+
+### Step 6. Access the spawner page by going to your Open Data Hub dashboard.  It'll be in the format of: 
+```
+https://odh-dashboard-$ODH_NAMESPACE.apps.<your cluster's uri>
+```
+You can find it with this command:
+```
+oc get route -n ${ODH_NS} |grep dash
+```
+For example: https://odh-dashboard-odh.apps.jimbig412.cp.fyre.ibm.com/
+```
+- If prompted, give it your kubeadmin user and password
+- If prompted, grant it access as well
+```
+5.1 One the far left, click on "Data Science Projects" and the click on Create a Data Science Project.  (This will be a new namespace name)
+
+for example:
+```
+Name: jim-dsp
+Description: Jim's DSP
+```
+Then press "Create"
+
+5.2 Within your new Data Science Project, select "Create workbench", give it a name, choose "Jupyter Data Science" for the image and click "Create workbench" at the bottom.
+
+5.4 You'll see the status as "Starting" initially.  Once it's in the running status, click on the blue "Open" link in the workbench to get access to the notebook.
+
+5.5  Click on the black "Terminal" under Other section to open up a terminal window.
+Inside this terminal, do an "oc login" so that terminal has access to your OpenShift Cluster.  For example:
+```
+oc login --token=sha256~lamzJ-exoR16UsbltkT-l0nKCL7XTSvLqqB4i54psBM --server=https://api.jimmed414.cp.fyre.ibm.com:6443
+```
+5.4 Now you should be able to see the pods on your OpenShift cluster.  For example:
+```
+oc get pods
+```
+Will return the pods in your newly created namepace:
+```
+NAME       READY   STATUS    RESTARTS   AGE
+jim-wb-0   2/2     Running   0          14m
+```
+### 6. Now Create the local Kueue customization required
+
+6.1 In the notebook terminal, create a Kueue localqueue:
+```
+cat << EOF | oc apply -f -
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: "jim-queue"
+spec:
+  clusterQueue: "cluster-queue"
+EOF
+```
+You will end up with one item created, for example:
+```
+localqueue.kueue.x-k8s.io/jim-queue created
+```
+The resourceflavor and clusterqueue are at the cluster scope, and the localqueue is created in the default namespace as specified in the yaml above:
+```
+oc get resourceflavor -A
+NAME             AGE
+default-flavor   104s
+
+oc get clusterqueue -A
+NAME            COHORT   PENDING WORKLOADS
+cluster-queue            0
+
+oc get localqueue -A
+NAMESPACE   NAME         CLUSTERQUEUE    PENDING WORKLOADS   ADMITTED WORKLOADS
+jim-dsp     jim-queue    cluster-queue   0                   0
+```
+7.0 Using Kueue:
+
+7.1 Run a Kueue Sample job against your new local queue (Adjust the queue name and namespace to reflect your names
+```
+cat << EOF | oc apply -f -
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: sample-job-1
+  namespace: jim-dsp 
+  labels:
+    kueue.x-k8s.io/queue-name: jim-queue
+spec:
+  parallelism: 3
+  completions: 3
+  suspend: true
+  template:
+    spec:
+      containers:
+      - name: dummy-job
+        image: gcr.io/k8s-staging-perf-tests/sleep:v0.1.0
+        args: ["30s"]
+        resources:
+          requests:
+            cpu: 1
+            memory: "200Mi"
+      restartPolicy: Never
+EOF
+``` 
+7.2. Check that the job and pods start:
+```
+watch oc get jobs,pods
+```
+The pods will go to complete status after 30 seconds, for example:
+```
+Every 2.0s: oc get jobs,pods                                                                                         jim-wb-0: Wed Jan 17 19:30:03 2024
+
+NAME                     COMPLETIONS   DURATION   AGE
+job.batch/sample-job-1   3/3           34s        40s
+
+NAME                     READY   STATUS      RESTARTS   AGE
+pod/jim-wb-0             2/2     Running     0          22m
+pod/sample-job-1-jc2z5   0/1     Completed   0          40s
+pod/sample-job-1-pctkv   0/1     Completed   0          40s
+pod/sample-job-1-tk88f   0/1     Completed   0          40s
+```
+7.3 Remove the job when you're done with it:
+```
+oc delete job sample-job-1
+```
+and it'll return:
+```
+job.batch "sample-job-1" deleted
+```
