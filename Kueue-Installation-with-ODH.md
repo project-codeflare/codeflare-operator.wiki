@@ -150,11 +150,16 @@ Description: Demo's DSP
 ```
 Then press "Create"
 
-6.2 Within your new Data Science Project, select "Create workbench", give it a name, choose "Jupyter Data Science" for the image and click "Create workbench" at the bottom.
+6.2 Within your new Data Science Project, select "Create workbench"
+- give it a name, like "demo-wb" 
+- choose "Jupyter Data Science" for the image
+- click "Create workbench" at the bottom.
 
-6.3 You'll see the status as "Starting" initially.  Once it's in the running status, click on the blue "Open" link in the workbench to get access to the notebook.
+6.3 You'll see the status as "Starting" initially.  
+- Once it's in the running status, click on the blue "Open" link in the workbench to get access to the notebook.
 
 6.4  Click on the black "Terminal" under Other section to open up a terminal window.
+
 Inside this terminal, do an "oc login" so that terminal has access to your OpenShift Cluster.  For example:
 ```
 oc login --token=sha256~lamzJ-exoR16UsbltkT-l0nKCL7XTSvLqqB4i54psBM --server=https://api.jimmed414.cp.fyre.ibm.com:6443
