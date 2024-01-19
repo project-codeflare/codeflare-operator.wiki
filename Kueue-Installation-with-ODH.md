@@ -144,6 +144,22 @@ NAME       READY   STATUS    RESTARTS   AGE
 demo-wb-0   2/2     Running   0          14m
 ```
 ### Step 6. Apply yaml to create the Kueue cluster-wide ResourceFlavor and ClusterQueue.
+
+Some quick definitions:
+
+`ResourceFlavor`
+```
+An object that you can define to describe what resources are available in a cluster.
+
+In this case, the resources in our cluster are homogeneous, we use empty ResourceFlavor instead.
+
+Note: To associate a ResourceFlavor with a subset of nodes of your cluster, you can configure the .spec.nodeLabels field with matching node labels that uniquely identify the nodes.
+```
+`ClusterQueue`
+```
+A ClusterQueue is a cluster-scoped object that governs a pool of resources such as Pods, CPU, memory, and hardware accelerators. This ClusterQueue object defines the available quotas for the default-flavors that the cluster-queue manages.
+```
+
 ```
 cat << EOF | oc apply -f -
 apiVersion: kueue.x-k8s.io/v1beta1
@@ -175,6 +191,13 @@ clusterqueue.kueue.x-k8s.io/cluster-queue created
 ```
 
 ### 7. Now Create the local Kueue customization required
+
+`LocalQueue`
+```
+A LocalQueue is a namespaced object that groups closely related Workloads that belong to a single namespace. A LocalQueue points to one ClusterQueue from which resources are allocated to run its Workloads.
+
+To associate a Job to the LocalQueue in the namespace. Add a metadata.labels and the namespace to the Job.
+```
 
 7.1 In the notebook terminal, create a Kueue localqueue:
 ```
