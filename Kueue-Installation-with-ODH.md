@@ -7,7 +7,7 @@
 * [Create the ODH namespace](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-3-create-the-odh-namespace)
 * [Deploy the DataScienceCluster](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-4-deploy-the-datasciencecluster-with)
 * [Access the spawner page by going to your Open Data Hub dashboard](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-5-access-the-spawner-page-by-going-to-your-open-data-hub-dashboard--itll-be-in-the-format-of)
-* [Create Kueue cluster-wide ResourceFlavor and ClusterQueue](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-6-apply-yaml-to-create-the-kueue-cluster-wide-resourceflavor-and-clusterqueue)
+* [Create Kueue cluster-wide ResourceFlavor and ClusterQueue](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-6-create-the-kueue-cluster-wide-resourceflavor-and-clusterqueue)
 * [Create the local Kueue](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#7-now-create-the-local-kueue-customization-required)
 * [Run a Kueue Sample job](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#80-using-kueue)
 * [Cleanup Steps](https://github.com/project-codeflare/codeflare-operator/wiki/Kueue-Installation-with-ODH#step-9-cleanup-steps)
