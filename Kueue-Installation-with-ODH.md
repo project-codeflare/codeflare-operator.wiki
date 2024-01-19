@@ -52,37 +52,7 @@ ODH_NS=opendatahub  # Note, you can change this as you need it for other namespa
 oc new-project ${ODH_NS}
 ```
 
-### Step 4. Apply yaml to create the Kueue cluster-wide ResourceFlavor and ClusterQueue.
-```
-cat << EOF | oc apply -f -
-apiVersion: kueue.x-k8s.io/v1beta1
-kind: ResourceFlavor
-metadata:
-  name: "default-flavor"
----
-apiVersion: kueue.x-k8s.io/v1beta1
-kind: ClusterQueue
-metadata:
-  name: "cluster-queue"
-spec:
-  namespaceSelector: {} # match all.
-  resourceGroups:
-  - coveredResources: ["cpu", "memory"]
-    flavors:
-    - name: "default-flavor"
-      resources:
-      - name: "cpu"
-        nominalQuota: 9
-      - name: "memory"
-        nominalQuota: 36Gi
-EOF
-```
-Two items get created at the cluster scope:
-```
-resourceflavor.kueue.x-k8s.io/default-flavor created
-clusterqueue.kueue.x-k8s.io/cluster-queue created
-```
-### Step 5. Deploy the DataScienceCluster with:
+### Step 4. Deploy the DataScienceCluster with:
 ```
 cat << EOF | oc apply -f -
 apiVersion: datasciencecluster.opendatahub.io/v1
@@ -128,7 +98,7 @@ odh-dashboard-649fdc86bb-5t7k4                     2/2     Running   0          
 odh-notebook-controller-manager-86d9b47b54-8jql7   1/1     Running   0          92s
 ```
 
-### Step 6. Access the spawner page by going to your Open Data Hub dashboard.  It'll be in the format of: 
+### Step 5. Access the spawner page by going to your Open Data Hub dashboard.  It'll be in the format of: 
 ```
 https://odh-dashboard-$ODH_NAMESPACE.apps.<your cluster's uri>
 ```
@@ -141,7 +111,7 @@ For example: https://odh-dashboard-odh.apps.jimbig412.cp.fyre.ibm.com/
 - If prompted, give it your kubeadmin user and password
 - If prompted, grant it access as well
 ```
-6.1 One the far left, click on "Data Science Projects" and the click on Create a Data Science Project.  (This will be a new namespace name)
+5.1 One the far left, click on "Data Science Projects" and the click on Create a Data Science Project.  (This will be a new namespace name)
 
 for example:
 ```
@@ -150,21 +120,21 @@ Description: Demo's DSP
 ```
 Then press "Create"
 
-6.2 Within your new Data Science Project, select "Create workbench"
+5.2 Within your new Data Science Project, select "Create workbench"
 - give it a name, like "demo-wb" 
 - choose "Jupyter Data Science" for the image
 - click "Create workbench" at the bottom.
 
-6.3 You'll see the status as "Starting" initially.  
+5.3 You'll see the status as "Starting" initially.  
 - Once it's in the running status, click on the blue "Open" link in the workbench to get access to the notebook.
 
-6.4  Click on the black "Terminal" under Other section to open up a terminal window.
+5.4  Click on the black "Terminal" under Other section to open up a terminal window.
 
 Inside this terminal, do an "oc login" so that terminal has access to your OpenShift Cluster.  For example:
 ```
 oc login --token=sha256~lamzJ-exoR16UsbltkT-l0nKCL7XTSvLqqB4i54psBM --server=https://api.jimmed414.cp.fyre.ibm.com:6443
 ```
-6.5 Now you should be able to see the pods on your OpenShift cluster.  For example:
+5.5 Now you should be able to see the pods on your OpenShift cluster.  For example:
 ```
 oc get pods
 ```
@@ -173,6 +143,37 @@ Will return the pods in your newly created namespace:
 NAME       READY   STATUS    RESTARTS   AGE
 demo-wb-0   2/2     Running   0          14m
 ```
+### Step 6. Apply yaml to create the Kueue cluster-wide ResourceFlavor and ClusterQueue.
+```
+cat << EOF | oc apply -f -
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ResourceFlavor
+metadata:
+  name: "default-flavor"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: "cluster-queue"
+spec:
+  namespaceSelector: {} # match all.
+  resourceGroups:
+  - coveredResources: ["cpu", "memory"]
+    flavors:
+    - name: "default-flavor"
+      resources:
+      - name: "cpu"
+        nominalQuota: 9
+      - name: "memory"
+        nominalQuota: 36Gi
+EOF
+```
+Two items get created at the cluster scope:
+```
+resourceflavor.kueue.x-k8s.io/default-flavor created
+clusterqueue.kueue.x-k8s.io/cluster-queue created
+```
+
 ### 7. Now Create the local Kueue customization required
 
 7.1 In the notebook terminal, create a Kueue localqueue:
