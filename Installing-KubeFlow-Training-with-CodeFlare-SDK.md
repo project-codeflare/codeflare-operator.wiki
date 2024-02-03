@@ -166,6 +166,13 @@ demo-dsp
 ```
 And then save the simple.yaml
 
+Note, if your system is rate-limited pulling images from docker.io, then you can also switch the simple.yaml to use this image"
+```
+Change (in 2 places):
+docker.io/kubeflowkatib/pytorch-mnist:v1beta1-45c5727
+to 
+quay.io/jbusche/pytorch-mnist:v1beta1-45c5727
+```
 5.4 Using the terminal, apply the simple.yaml
 ```
 cd /opt/app-root/src/training-operator/examples/pytorch
