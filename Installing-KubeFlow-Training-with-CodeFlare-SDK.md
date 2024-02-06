@@ -97,6 +97,11 @@ Can see that it started with:
 oc get pods -n kubeflow 
 ```
 
+Note: the initContainer pulls from docker.io/alpine:3.10 automatically, which causes trouble on some clusters that are ratelimited to Docker.io.  To get around this, you can run the following command to patch the training-operator to use a different repo for the initContainer:
+```
+oc patch deployment training-operator -n kubeflow --type='json' -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["/manager",  "--pytorch-init-container-image=quay.io/jbusche/alpine:3.10"]}]'
+```
+
 ### 4. Access the spawner page by going to your Open Data Hub dashboard.  It'll be in the format of: 
 ```
 https://odh-dashboard-$ODH_NAMESPACE.apps.<your cluster's uri>
