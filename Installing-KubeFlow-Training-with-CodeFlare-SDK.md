@@ -92,6 +92,10 @@ odh-notebook-controller-manager-86d9b47b54-s9g45   1/1     Running   0          
 ```
 oc apply -k "github.com/kubeflow/training-operator/manifests/overlays/standalone?ref=v1.7.0"
 ```
+Note: I'm trying master branch here:
+```
+kubectl apply -k "github.com/kubeflow/training-operator/manifests/overlays/standalone"
+```
 Can see that it started with:
 ```
 oc get pods -n kubeflow 
