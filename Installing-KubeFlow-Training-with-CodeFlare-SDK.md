@@ -100,6 +100,11 @@ Can see that it started with:
 ```
 oc get pods -n kubeflow 
 ```
+Note, if you're having pull issues from docker.io, you can change your deployment to pull from quay.io instead with this:
+```
+oc set image deployment training-operator training-operator=quay.io/jbusche/training-operator:v1-855e096 -n kubeflow
+```
+
 
 Note: the initContainer pulls from docker.io/alpine:3.10 automatically, which causes trouble on some clusters that are ratelimited to Docker.io.  To get around this, you can run the following command to patch the training-operator to use a different repo for the initContainer:
 ```
@@ -156,12 +161,19 @@ demo-wb-0   2/2     Running   0          14m
 ```
 pip install kubeflow-training
 ```
+Note - if you want the copy from main, then do step 5 and then install by hand
 
 ### 5. Let's try a Pytorch Simple example job:
 5.1 In your juptyer Notebook, clone the training-operator repo:
 ```
 git clone https://github.com/kubeflow/training-operator.git
 ```
+5.2 If you're installing the sdk by hand, do this
+```
+cd /opt/app-root/src/training-operator/sdk/python
+pip install -e .
+```
+
 5.2 On the left-hand side, Expand the path to find simple.yaml
 
 --> training-operator --> examples --> pytorch --> simple.yaml
