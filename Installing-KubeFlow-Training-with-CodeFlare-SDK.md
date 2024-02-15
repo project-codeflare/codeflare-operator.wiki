@@ -225,7 +225,7 @@ pytorchjob.kubeflow.org/pytorch-simple   Succeeded   6m
 oc delete pytorchjob pytorch-simple
 ```
 
-6.0 Run a pytorch CPU job:
+### 6.0 Run a pytorch CPU job:
 
 Note, for this demo, we had to built an image using the given Dockerfile.  I've built the image and have stored it out on Quay.io.
 
