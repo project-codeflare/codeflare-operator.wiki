@@ -309,7 +309,7 @@ Usually you would install the sdk with this command:
 ```
 pip install kubeflow-training
 ```
-and you'd get what is currently the 2.7.0 version of the sdk.
+and you'd get what is currently the 1.7.0 version of the sdk.
 
 But to actually get it to work with the examples, you'd want to build from the main branch:
 ```
