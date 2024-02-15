@@ -162,7 +162,7 @@ NAME       READY   STATUS    RESTARTS   AGE
 demo-wb-0   2/2     Running   0          14m
 ```
 
-### 5. In your Jupyter Notebook image, install the Python-SDK for KubeFlow Training Operator:
+### 5. In your Jupyter Notebook image, install the kubeflow-training SDK for KubeFlow Training Operator:
 ```
 pip install kubeflow-training
 ```
