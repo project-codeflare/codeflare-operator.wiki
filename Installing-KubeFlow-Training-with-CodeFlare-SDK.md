@@ -301,3 +301,59 @@ pytorchjob.kubeflow.org/pytorch-dist-mnist-gloo   Succeeded   8m53s
 oc delete pytorchjob pytorch-dist-mnist-gloo
 ```
 
+## Getting the training-operator SDK to work from a Jupyter DataScience Notebook
+Problems:
+1. The release version of the kubeflow-training SDK doesn't have all the constants needed to run the examples. 
+
+Usually you would install the sdk with this command:
+```
+pip install kubeflow-training
+```
+and you'd get what is currently the 2.7.0 version of the sdk.
+
+But to actually get it to work with the examples, you'd want to build from the main branch:
+```
+git clone https://github.com/kubeflow/training-operator.git
+cd /opt/app-root/src/training-operator/sdk/python
+pip install -e .
+```
+2.  We need to add the workbench service account into the training-operator clusterrolebinding so that the pytorchjobs have create permission
+```
+oc edit clusterrolebinding training-operator
+```
+and at the end, append the service account you're using, for example:
+```
+- kind: ServiceAccount
+  name: demo-wb
+  namespace: demo-dsp
+```
+3. For the sdk to be able to pull the log results, a training-operator clusterrole rule needs to be added under `- pods`:
+Do this:
+```
+oc edit clusterrole training-operator
+```
+and under the `- pods` resources, add:
+```
+  - pods/log
+```
+otherwise, we see:
+```
+cannot get resource \"pods/log\" in API group \"\" in the namespace \"demo-dsp\"","reason":"Forbidden"
+```
+
+4. For the sdk to use pvc, appending the following to the training-operator clusterrole fixes that error too:
+Do this:
+```
+oc edit clusterrole training-operator
+```
+and under the `- pods` resources, add:
+```
+  - persistentvolumeclaims
+```
+otherwise, we see:
+```
+forbidden: User \"system:serviceaccount:demo-dsp:demo-wb\" cannot create resource \"persistentvolumeclaims\" in API group \"\" in the namespace \"demo-dsp\"","reason":"Forbidden","details":{"kind":"persistentvolumeclaims"},"code":403}
+```
+
+
+
