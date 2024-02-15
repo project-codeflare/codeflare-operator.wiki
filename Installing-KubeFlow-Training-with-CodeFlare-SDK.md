@@ -1,3 +1,8 @@
+# Table of Contents
+* [Replacing Images in MCAD operator or InstaScale operators](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#replacing-images-in-mcad-operator-or-instascale-operators)
+* [Changing resources for MCAD operator or InstaScale operator - NOTE, ODH 2.1.0+ only!](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#changing-resources-for-mcad-operator-or-instascale-operator---note-odh-200-only)
+
+
 # Installing KubeFlow Training with CodeFlare-SDK
 
 Kubeflow Training:  https://github.com/kubeflow/training-operator
