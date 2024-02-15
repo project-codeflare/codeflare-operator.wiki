@@ -302,8 +302,8 @@ oc delete pytorchjob pytorch-dist-mnist-gloo
 ```
 
 ## Getting the training-operator SDK to work from a Jupyter DataScience Notebook
-Problems:
-1. The release version of the kubeflow-training SDK doesn't have all the constants needed to run the examples. 
+###Problems:
+Problem 1. The release version of the kubeflow-training SDK doesn't have all the constants needed to run the examples. 
 
 Usually you would install the sdk with this command:
 ```
@@ -317,7 +317,7 @@ git clone https://github.com/kubeflow/training-operator.git
 cd /opt/app-root/src/training-operator/sdk/python
 pip install -e .
 ```
-2.  We need to add the workbench service account into the training-operator clusterrolebinding so that the pytorchjobs have create permission
+Problem 2.  We need to add the workbench service account into the training-operator clusterrolebinding so that the pytorchjobs have create permission
 ```
 oc edit clusterrolebinding training-operator
 ```
@@ -327,7 +327,7 @@ and at the end, append the service account you're using, for example:
   name: demo-wb
   namespace: demo-dsp
 ```
-3. For the sdk to be able to pull the log results, a training-operator clusterrole rule needs to be added under `- pods`:
+Problem 3. For the sdk to be able to pull the log results, a training-operator clusterrole rule needs to be added under `- pods`:
 Do this:
 ```
 oc edit clusterrole training-operator
@@ -341,7 +341,7 @@ otherwise, we see:
 cannot get resource \"pods/log\" in API group \"\" in the namespace \"demo-dsp\"","reason":"Forbidden"
 ```
 
-4. For the sdk to use pvc, appending the following to the training-operator clusterrole fixes that error too:
+Problem 4. For the sdk to use pvc, appending the following to the training-operator clusterrole fixes that error too:
 Do this:
 ```
 oc edit clusterrole training-operator
@@ -354,6 +354,14 @@ otherwise, we see:
 ```
 forbidden: User \"system:serviceaccount:demo-dsp:demo-wb\" cannot create resource \"persistentvolumeclaims\" in API group \"\" in the namespace \"demo-dsp\"","reason":"Forbidden","details":{"kind":"persistentvolumeclaims"},"code":403}
 ```
+
+## SDK Demos:
+There are four sdk demos: https://github.com/kubeflow/training-operator/tree/master/examples/sdk
+### create-pytorchjob-from-func.ipynb  
+
+### create-pytorchjob.ipynb  
+### create-tfjob.ipynb 
+### train_api.ipynb
 
 
 
