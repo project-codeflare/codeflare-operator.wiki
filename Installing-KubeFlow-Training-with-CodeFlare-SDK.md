@@ -1,7 +1,15 @@
 # Table of Contents
-* [Replacing Images in MCAD operator or InstaScale operators](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#replacing-images-in-mcad-operator-or-instascale-operators)
-* [Changing resources for MCAD operator or InstaScale operator - NOTE, ODH 2.1.0+ only!](https://github.com/project-codeflare/codeflare-operator/wiki/Helpful-SRE-Information-on-CodeFlare-Stack#changing-resources-for-mcad-operator-or-instascale-operator---note-odh-200-only)
+* [Prerequisistes](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#0-prerequisistes)
+* [Install ODH with Fast Channel](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#1-install-odh-with-fast-channel)
 
+* [Deploy the DataScienceCluster](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#2-deploy-the-datasciencecluster-with)
+* [Install of Kubeflow Training](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#3-install-a-stable-release-of-kubeflow-training)
+* [Access the spawner page by going to your Open Data Hub dashboard](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#4-access-the-spawner-page-by-going-to-your-open-data-hub-dashboard--itll-be-in-the-format-of)
+* [install the kubeflow-training SDK for KubeFlow Training Operator](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#5-in-your-jupyter-notebook-image-install-the-kubeflow-training-sdk-for-kubeflow-training-operator)
+* [Run a pytorch CPU job](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#60-run-a-pytorch-cpu-job)
+* [Getting the training-operator SDK to work from a Jupyter DataScience Notebook
+](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#getting-the-training-operator-sdk-to-work-from-a-jupyter-datascience-notebook)
+* [SDK Demos](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#sdk-demos)
 
 # Installing KubeFlow Training with CodeFlare-SDK
 
@@ -307,7 +315,7 @@ oc delete pytorchjob pytorch-dist-mnist-gloo
 ```
 
 ## Getting the training-operator SDK to work from a Jupyter DataScience Notebook
-###Problems:
+### Problems:
 Problem 1. The release version of the kubeflow-training SDK doesn't have all the constants needed to run the examples. 
 
 Usually you would install the sdk with this command:
