@@ -20,7 +20,7 @@ goal is to get one of these running: https://www.kubeflow.org/docs/components/tr
 ## 0. Prerequisistes
 0.1 OpenShift
 
-0.2 Logged onto the OS UI
+0.2 Logged onto the OC UI
 
 0.3 Also logged into the terminal with oc login
 
